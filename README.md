@@ -34,4 +34,4 @@ Identifiants Unsplash : 1594212699903, 1598182198871, 1630384060421, 16028819174
  Polices : Barlow et Barlow Condensed, licence OFL.
 
 ## Les frites qui tombent
-`src/frites.js` : les frites de la photo sont découpées une par une (`frites-couches.webp`) et tombent en trois paquets dans le même panier, vidé (`grand-frites-vide.webp`), derrière son grillage (`frites-grille.webp`), jusqu'à retrouver la photo d'origine. Instants des paquets : `PAQUETS` ; durée de chute : `CHUTE`. L'effet rejoue quand on remonte puis redescend, et ne se lance pas si le visiteur a demandé moins d'animations.
+`src/frites.js` : les frites de la photo sont découpées une par une (`frites-couches.webp`). Au scroll, elles coulent en colonne dans le même panier, vidé (`grand-frites-vide.webp`), derrière son grillage (`frites-grille.webp`), et retrouvent la photo d'origine. Nombre de frites : `fond` ; durée de chute : `DUREE`. L'effet recule quand on remonte, et ne se lance pas si le visiteur a demandé moins d'animations.

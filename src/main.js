@@ -91,7 +91,7 @@ function tick(now) {
   if (inStory) {
     if (chute < 1.2 && pret1) { chute += dt * 0.8; p1.tomber(chute); }
     souris += (sourisT - souris) * Math.min(1, dt * 5); p1.regarder(souris);
-    pf?.image(dt, cur > 5, cur > 4.7);
+    pf?.image((cur - 4.98) * 1.18);
     if (cur < 3.6 && (p1.image(dt) || cur !== last)) paintTags(cur);
   } else { const r = vue.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) pa.image(dt); }
   last = cur;
