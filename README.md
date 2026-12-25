@@ -1,6 +1,6 @@
 # La Plaque, site de food truck
 
-Site vitrine d'une page : histoire au scroll avec burger en vraies photos, carte, atelier « Composez le vôtre », tournée, contact.
+Site vitrine d'une page : histoire au scroll avec burger en vraies photos, carte, atelier « La Plaque à votre façon », tournée, contact.
 
 ## Personnaliser
 
@@ -29,6 +29,6 @@ npm run dev
 
 Photos Unsplash, licence gratuite et commerciale, détourées et découpées en couches (`public/photos`, empilage dans `src/pile.js`). Pour un vrai client, les remplacer par ses propres photos : elles doivent montrer ce qui est vraiment servi.
 
-Identifiants Unsplash : 1594212699903, 1598182198871, 1568901346375, 1549611016, 1553979459, 1520072959219, 1630384060421.
+Identifiants Unsplash : 1594212699903, 1598182198871, 1630384060421, 1602881917445, 1597958792579, 1546069901, 1527477396000, 1551504734, 1624353365286, 1587314168485, 1551024601, 1621263764928, 1579954115545, 1556679343.
 
  Polices : Barlow et Barlow Condensed, licence OFL.

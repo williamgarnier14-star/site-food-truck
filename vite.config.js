@@ -6,8 +6,10 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const h = (s) => s.replace(':', 'h');
 
 const taille = (f) => { const b = readFileSync(`public/photos/${f}.webp`); return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; };
-const burger = (b) => { const [w, h] = taille(b.photo); return `<li class="plat"><img src="./photos/${b.photo}.webp" width="${w}" height="${h}" alt="${esc(b.nom)} : ${esc(b.texte.toLowerCase())}" loading="lazy"><h3>${esc(b.nom)}${b.vege ? ' <small>végé</small>' : ''}</h3><span class="prix">${euros(b.prix)}</span><p>${esc(b.texte)}</p></li>`; };
-const ligne = (b) => `<li><span>${esc(b.nom)}</span><span class="prix">${euros(b.prix)}</span></li>`;
+const photo = (p, attr = ' loading="lazy"') => { const [w, h] = taille(p.photo); return `<img src="./photos/${p.photo}.webp" width="${w}" height="${h}" alt="${esc(p.nom)}"${attr}>`; };
+const plat = (p) => `<li class="plat">${photo(p)}<h4>${esc(p.nom)}</h4><span class="prix">${euros(p.prix)}</span><p>${esc(p.texte)}</p></li>`;
+const rayon = (r) => `<section class="rayon ${r.fond}" id="${r.id}"><div class="wrap"><h3 class="mid">${esc(r.nom)}</h3><ul class="plats">${r.plats.map(plat).join('')}</ul></div></section>`;
+const signature = (p) => `<section class="signature" id="signature"><div class="wrap">${photo(p)}<div><h3 class="mid">${esc(p.nom)}</h3><p>${esc(p.texte)}</p><div class="row"><span class="prix">${euros(p.prix)}</span><a class="btn" href="#atelier">Le faire à ma façon</a></div></div></div></section>`;
 const jour = (j) => {
   const t = tournee.filter((x) => x.jour === j);
   return `<li class="arret${t.length ? '' : ' garage'}" data-jour="${j}"><span class="j">${JOURS[j]}</span>${
@@ -21,13 +23,14 @@ const contenu = {
   transformIndexHtml(html) {
     const v = {
       NOM: esc(site.nom), TEL: esc(site.telephone), TEL_LIEN: telLien, EMAIL: esc(site.email),
-      BURGERS: carte.burgers.map(burger).join(''), FRITES: carte.frites.map(ligne).join(''), DOUCEURS: carte.douceurs.map(ligne).join(''),
+      SIGNATURE: signature(carte.signature), RAYONS: carte.rayons.map(rayon).join(''),
+      SOMMAIRE: [{ id: 'signature', nom: 'Burger' }, ...carte.rayons].map((r) => `<a href="#${r.id}">${esc(r.nom)}</a>`).join(''),
       TOURNEE: [1, 2, 3, 4, 5, 6, 7].map(jour).join(''),
       INSTA: site.instagram ? `<a href="${esc(site.instagram)}" rel="noopener">Instagram</a>` : '',
       DEMO: site.demo ? '<span>Site de démonstration, enseigne et coordonnées fictives</span>' : '',
       ROBOTS: site.demo ? '<meta name="robots" content="noindex">' : '',
       OG: site.url ? `<link rel="canonical" href="${esc(site.url)}/"><meta property="og:url" content="${esc(site.url)}/"><meta property="og:image" content="${esc(site.url)}/partage.jpg">` : '',
-      LD: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FoodEstablishment', name: site.nom, telephone: telLien, servesCuisine: 'Burgers', ...(site.url && { url: site.url }) }).replace(/</g, '\\u003c'),
+      LD: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FoodEstablishment', name: site.nom, telephone: telLien, servesCuisine: ['Burgers', 'Poké bowls', 'Desserts'], ...(site.url && { url: site.url }) }).replace(/</g, '\\u003c'),
     };
     return html.replace(/%%(\w+)%%/g, (_, k) => v[k] ?? '');
   },
