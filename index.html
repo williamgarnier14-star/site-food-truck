@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>%%NOM%% | Burgers smashés et frites maison, food truck</title>
+<meta name="description" content="Food truck de burgers smashés à la minute et de frites maison. La carte, la tournée de la semaine et un atelier pour composer votre burger.">
+<meta name="theme-color" content="#A8CDEB">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="%%NOM%%, burgers smashés et frites maison">
+<meta property="og:description" content="La carte, la tournée de la semaine et l'atelier pour composer votre burger.">
+%%OG%%
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/style.css">
+<script type="application/ld+json">%%LD%%</script>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#carte">Aller à la carte</a>
+
+<header class="nav" id="nav">
+  <a class="plate brand" href="#top"><i>F</i><b>%%NOM%%</b><i></i></a>
+  <nav id="menu" aria-label="Navigation principale">
+    <a href="#carte">La carte</a><a href="#atelier">L'atelier</a><a href="#tournee">La tournée</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="btn nav-cta" href="tel:%%TEL_LIEN%%">Commander</a>
+  <button class="burger-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span><span></span></button>
+</header>
+
+<main id="top">
+<section class="story" id="story" aria-label="Du steak au burger">
+  <div class="stage" id="stage">
+    <div class="bgs" aria-hidden="true">
+      <div class="bg" id="b1"><span class="giant">SMASH</span></div>
+      <div class="bg" id="b2"><i class="panel"></i></div>
+      <div class="bg" id="b3"></div>
+      <div class="bg" id="b4"><span class="giant">FRITES</span></div>
+    </div>
+    <div class="gl" id="glStory" aria-hidden="true"></div>
+    <div class="fg">
+      <div class="layer" id="c1">
+        <div class="hero-txt">
+          <h1><span class="rv">Écrasé, saisi,</span> <span class="rv">croustillant.</span></h1>
+          <p class="rv">Burgers smashés à la minute et frites maison, servis au camion.</p>
+          <div class="row rv"><a class="btn" href="#carte">Voir la carte</a><a class="btn ghost" href="#tournee">Où est le camion&nbsp;?</a></div>
+        </div>
+        <button class="hint rv" id="smash" type="button">Smasher le burger</button>
+      </div>
+      <div class="layer" id="c2">
+        <div class="s2 s2l">
+          <h2 class="sr">Smashé minute</h2>
+          <div class="type" aria-hidden="true"><span data-type>Smashé</span><span data-type>minute</span></div>
+          <p class="fade">Une boule de viande, une plaque brûlante, dix secondes de pression.</p>
+          <div class="toggle fade" role="group" aria-label="Steak"><button data-set="viande" data-v="BF" aria-pressed="true">Bœuf</button><button data-set="viande" data-v="VG" aria-pressed="false">Végé</button></div>
+        </div>
+        <div class="s2 s2r">
+          <h2 class="sr">Fondu coulant</h2>
+          <div class="type" aria-hidden="true"><span data-type>Fondu</span><span data-type>coulant</span></div>
+          <p class="fade">Le fromage se pose à chaud et retombe sur les bords grillés.</p>
+          <div class="toggle fade" role="group" aria-label="Fromage"><button data-set="fromage" data-v="C" aria-pressed="true">Cheddar</button><button data-set="fromage" data-v="B" aria-pressed="false">Bleu</button></div>
+        </div>
+      </div>
+      <div class="layer" id="c3">
+        <h2 class="sr">Ce qu'il y a dedans</h2>
+        <svg class="lines" id="lines" aria-hidden="true"></svg>
+        <ul id="tags"></ul>
+      </div>
+      <div class="layer" id="c4">
+        <div class="s4-txt">
+          <h2>Et un cornet<br>à partager.<br><em>Ou pas.</em></h2>
+          <p>Pommes de terre coupées au camion, cuites deux fois, salées à la sortie du bain.</p>
+          <div class="row"><a class="btn cream" href="#atelier">Composer mon burger</a><a class="btn ghost" href="#carte">Voir la carte</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="dashes" id="dashes" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<section class="carte" id="carte">
+  <div class="wrap">
+    <h2 class="big">La carte</h2>
+    <div class="carte-grid">
+      <ul class="plats">%%BURGERS%%</ul>
+      <div class="cote">
+        <h3>Frites</h3><ul>%%FRITES%%</ul>
+        <h3>Et avec ça</h3><ul>%%DOUCEURS%%</ul>
+        <p class="note">Allergènes : gluten, lait, œuf, moutarde et sésame sont présents dans le camion. Demandez-nous le détail avant de commander.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="atelier" id="atelier">
+  <div class="wrap at-grid">
+    <div class="at-vue"><div class="gl" id="glAtelier" role="img" aria-label="Aperçu 3D de votre burger"></div><p class="drag" aria-hidden="true">Glissez pour tourner, touchez pour smasher</p></div>
+    <form class="at-form" id="form">
+      <h2 class="big">Composez<br>le vôtre</h2>
+      <fieldset><legend>Steak</legend><div class="opts"><label><input type="radio" name="viande" value="BF" checked><span>Bœuf</span></label><label><input type="radio" name="viande" value="VG"><span>Végé</span></label></div></fieldset>
+      <fieldset><legend>Combien</legend><div class="opts"><label><input type="radio" name="nb" value="1" checked><span>Simple</span></label><label><input type="radio" name="nb" value="2"><span>Double</span></label><label><input type="radio" name="nb" value="3"><span>Triple</span></label></div></fieldset>
+      <fieldset><legend>Fromage</legend><div class="opts"><label><input type="radio" name="fromage" value="C" checked><span>Cheddar</span></label><label><input type="radio" name="fromage" value="B"><span>Bleu</span></label><label><input type="radio" name="fromage" value="S"><span>Sans</span></label></div></fieldset>
+      <fieldset><legend>Garnitures</legend><div class="opts"><label><input type="checkbox" name="g" value="1" checked><span>Salade</span></label><label><input type="checkbox" name="g" value="2" checked><span>Tomate</span></label><label><input type="checkbox" name="g" value="4" checked><span>Oignon rouge</span></label><label><input type="checkbox" name="g" value="8" checked><span>Cornichons</span></label></div></fieldset>
+      <fieldset><legend>Sauce</legend><div class="opts"><label><input type="radio" name="sauce" value="M" checked><span>Maison</span></label><label><input type="radio" name="sauce" value="B"><span>Barbecue</span></label><label><input type="radio" name="sauce" value="P"><span>Piquante</span></label><label><input type="radio" name="sauce" value="S"><span>Sans</span></label></div></fieldset>
+      <div class="recap">
+        <div><p>Son immatriculation</p><output class="plate num" id="immat"><i>F</i><b>BF-115-CM</b><i></i></output></div>
+        <output class="total" id="total"></output>
+      </div>
+      <a class="btn wide" id="sms" href="sms:%%TEL_LIEN%%">Commander par SMS</a>
+      <p class="note">Le message est prêt à envoyer, avec la recette et l'immatriculation. Paiement au camion.</p>
+    </form>
+  </div>
+</section>
+
+<section class="tournee" id="tournee">
+  <div class="wrap">
+    <h2 class="big">La tournée</h2>
+    <p class="prochain" id="prochain" aria-live="polite">Retrouvez le camion chaque semaine aux mêmes endroits.</p>
+    <ul class="arrets">%%TOURNEE%%</ul>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <h2 class="big">On vient<br>chez vous</h2>
+    <div>
+      <p class="lead">Mariage, anniversaire, soirée d'entreprise&nbsp;: le camion se déplace avec sa plaque et ses frites. Donnez-nous la date, le lieu et le nombre de convives.</p>
+      <p class="coord"><a href="tel:%%TEL_LIEN%%">%%TEL%%</a><a href="mailto:%%EMAIL%%?subject=Privatiser%20le%20camion">%%EMAIL%%</a>%%INSTA%%</p>
+    </div>
+  </div>
+  <footer class="wrap"><span>%%NOM%%</span><a href="#top">Retour en haut</a></footer>
+</section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
