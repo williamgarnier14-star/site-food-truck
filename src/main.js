@@ -1,10 +1,11 @@
 import { site, atelier, tournee, JOURS, euros, telLien } from './config.js';
 import { creerPile, NIVEAUX, L as LARG } from './pile.js';
+import { creerFrites } from './frites.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const html = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const FIN = 5.9; // longueur de l'histoire, en « temps » de scène
+const FIN = 6.5; // longueur de l'histoire, en « temps » de scène
 
 /* ── Menu mobile ─ */
 const menu = $('#menu'), menuBtn = $('#menuBtn'), nav = $('#nav');
@@ -29,7 +30,7 @@ const tags = TAGS.map(([k, n, d, right]) => {
 
 /* ── Burgers en photos ─ */
 const form = $('#form'), vue = $('.at-vue'), pile1 = $('#pile1'), pileA = $('#pileAtelier'), cam = $('#cam'), hero = $('.hero-txt'), moities = $$('.moitie img'), frites = $('.frites'), dedans = $('#dedans');
-const p1 = creerPile(pile1, reduce, true), pa = creerPile(pileA, reduce); let pret1 = false;
+const p1 = creerPile(pile1, reduce, true), pa = creerPile(pileA, reduce); let pret1 = false; const pf = reduce ? null : creerFrites(frites);
 p1.recette({ nb: 1, fromage: 'C', sauce: 'M', salade: 1, tomate: 1, oignon: 1 }, '', true); if (!reduce) p1.tomber(0);
 // Décor : 3520 × 2300, burger centré en x = 2496, posé à 128 du bas ; une unité de burger = U unités de décor
 const DW = 3520, DH = 2300, BX = 2496, BG = 1884, PIED = 128, U = 1224 / 1960; let vueA, vueB, cMax = 1, ouvre = 90, C = { c: 1, x: 0 };
@@ -48,7 +49,7 @@ function layout() {
   vueA = narrow ? { c: Math.min((W * 0.98) / 1180, (SH * 0.5) / h), x: W * 0.5 } : { c: Math.min((W * 0.49) / 1180, (SH * 0.8) / h), x: W * 0.7 };
   const cB = narrow ? Math.min((W * 0.7) / 1180, (SH * 0.42) / h) : Math.min((W * 0.44) / 1180, (SH - 104) / (h + NIVEAUX * 85 * U + PIED));
   vueB = { c: cB, x: W * 0.5 }; ouvre = clamp(((SH - 110) / cB - PIED - h) / U / NIVEAUX, 70, narrow ? 175 : 95); cMax = Math.max(vueA.c, vueB.c); cam.style.setProperty('--c', cMax + 'px');
-  p1.sale(); pa.sale(); cadrer();
+  p1.sale(); pa.sale(); pf?.cadrer(); cadrer();
 }
 function paintStory(t) {
   // le cadre glisse vers le burger, qui s'ouvre puis se referme
@@ -90,6 +91,7 @@ function tick(now) {
   if (inStory) {
     if (chute < 1.2 && pret1) { chute += dt * 0.8; p1.tomber(chute); }
     souris += (sourisT - souris) * Math.min(1, dt * 5); p1.regarder(souris);
+    pf?.image(dt, cur > 5, cur > 4.7);
     if (cur < 3.6 && (p1.image(dt) || cur !== last)) paintTags(cur);
   } else { const r = vue.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) pa.image(dt); }
   last = cur;
@@ -132,7 +134,7 @@ vue.onclick = () => pa.smasher();
 $$('.rv').forEach((e, i) => e.style.setProperty('--i', i));
 const pret = () => { html.classList.add('ready'); layout(); }; document.fonts.ready.then(pret); setTimeout(pret, 1500);
 maj(); layout(); addEventListener('resize', layout); addEventListener('load', layout);
-requestAnimationFrame(tick);
+addEventListener('load', () => pf?.charger()); requestAnimationFrame(tick);
 // le burger tombe une fois ses photos décodées
 const go = () => { pret1 = true; if (cur > 0.5) { chute = 2; p1.tomber(2); } };
 Promise.all($$('img', pile1).map((i) => i.decode().catch(() => {}))).then(go); setTimeout(go, 4000);
