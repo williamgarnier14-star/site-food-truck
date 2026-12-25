@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%%NOM%% | Burger signature, poké bowls et desserts, food truck</title>
 <meta name="description" content="Food truck : un burger signature, des poké bowls, des tacos, des desserts et des frites maison. La carte et la tournée de la semaine.">
-<meta name="theme-color" content="#A8CDEB">
+<meta name="theme-color" content="#0E0B09">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="%%NOM%%, burger signature, poké bowls et desserts">
 <meta property="og:description" content="La carte et la tournée de la semaine.">
@@ -31,42 +31,38 @@
 <section class="story" id="story" aria-label="Du steak au burger">
   <div class="stage" id="stage">
     <div class="bgs">
-      <div class="bg" id="b1"><span class="giant" aria-hidden="true">SMASH</span><div class="pile" id="pile1" role="img" aria-label="Burger : pain doré, salade, oignon rouge, tomate, cheddar fondu et steak grillé"></div></div>
-      <div class="bg" id="b2"><i class="panel"></i><div class="duo"><div class="demi g"><img src="./photos/saumon.webp" width="1000" height="1000" alt="Poké bowl au saumon, concombre, edamame et wakamé"></div><div class="demi d"><img src="./photos/crepes.webp" width="1000" height="1000" alt="Crêpes roulées, chantilly, fraises et framboises"></div></div></div>
-      <div class="bg" id="b3"><div class="pile" id="pile3" aria-hidden="true"></div></div>
-      <div class="bg" id="b4"><span class="giant" aria-hidden="true">FRITES</span><img class="cornet" src="./photos/cornet.webp" width="800" height="1560" alt="Grosses frites dorées dans un gobelet en métal"></div>
+      <div class="bg" id="b1"><div class="cam" id="cam"><img class="decor" src="./photos/scene.webp" width="2600" height="1699" alt=""><div class="pile" id="pile1" role="img" aria-label="Burger posé sur une planche en bois : pain doré, salade, oignon rouge, tomate, cheddar fondu et steak grillé"></div><i class="vapeur"></i><i class="vapeur"></i><i class="vapeur"></i></div></div>
+      <div class="bg" id="b2"><div class="moitie"><img src="./photos/grand-saumon.webp" width="1440" height="1800" alt="Poké bowl au saumon, concombre, edamame et wakamé"></div><div class="moitie"><img src="./photos/grand-brownie.webp" width="1280" height="1600" alt="Brownie, deux boules de glace vanille et sauce chocolat"></div></div>
+      <div class="bg" id="b4"><img class="frites" src="./photos/grand-frites.webp" width="2200" height="1760" alt="Panier de frites dorées sur une table en bois"></div>
     </div>
     <div class="fg">
       <div class="layer" id="c1">
         <div class="hero-txt">
           <h1><span class="rv">Écrasé, saisi,</span> <span class="rv">croustillant.</span></h1>
           <p class="rv">Un burger signature, des poké bowls, des desserts et des frites maison, servis au camion.</p>
-          <div class="row rv"><a class="btn" href="#carte">Voir la carte</a><a class="btn ghost" href="#tournee">Où est le camion&nbsp;?</a></div>
+          <div class="row rv"><a class="btn cream" href="#carte">Voir la carte</a><a class="btn ghost" href="#tournee">Où est le camion&nbsp;?</a></div>
         </div>
-        <button class="hint rv" id="smash" type="button">Smasher le burger</button>
+        <h2 id="dedans">Ce qu'il y a dedans</h2>
+        <svg class="lines" id="lines" aria-hidden="true"></svg>
+        <ul id="tags"></ul>
       </div>
       <div class="layer" id="c2">
-        <div class="s2 s2l">
+        <div class="s2">
           <h2 class="sr">Poké saumon</h2>
           <div class="type" aria-hidden="true"><span data-type>Poké</span><span data-type>saumon</span></div>
           <p class="fade">Du cru, du croquant et du riz encore tiède.</p>
         </div>
-        <div class="s2 s2r">
-          <h2 class="sr">Crêpes fraises</h2>
-          <div class="type" aria-hidden="true"><span data-type>Crêpes</span><span data-type>fraises</span></div>
-          <p class="fade">Roulées minute, avec une vraie chantilly.</p>
+        <div class="s2">
+          <h2 class="sr">Brownie glacé</h2>
+          <div class="type" aria-hidden="true"><span data-type>Brownie</span><span data-type>glacé</span></div>
+          <p class="fade">Tiède dessous, vanille dessus, chocolat partout.</p>
         </div>
-      </div>
-      <div class="layer" id="c3">
-        <h2 class="sr">Ce qu'il y a dedans</h2>
-        <svg class="lines" id="lines" aria-hidden="true"></svg>
-        <ul id="tags"></ul>
       </div>
       <div class="layer" id="c4">
         <div class="s4-txt">
-          <h2>Et un cornet<br>à partager.<br><em>Ou pas.</em></h2>
+          <h2>Et des frites<br>à partager.<br><em>Ou pas.</em></h2>
           <p>Pommes de terre coupées au camion, cuites deux fois, salées à la sortie du bain.</p>
-          <div class="row"><a class="btn cream" href="#desserts">Voir les desserts</a><a class="btn ghost" href="#carte">Voir la carte</a></div>
+          <div class="row"><a class="btn cream" href="#carte">Voir la carte</a><a class="btn ghost" href="#desserts">Voir les desserts</a></div>
         </div>
       </div>
     </div>
@@ -83,15 +79,15 @@
 
 <section class="atelier" id="atelier">
   <div class="wrap at-grid">
-    <div class="at-vue"><div class="pile" id="pileAtelier" role="img" aria-label="Aperçu de votre burger"></div><p class="drag" aria-hidden="true">Touchez le burger pour le smasher</p></div>
+    <div class="at-vue"><div class="pile" id="pileAtelier" role="img" aria-label="Aperçu de votre burger"><img class="decor" src="./photos/scene.webp" width="2600" height="1699" alt="" loading="lazy"></div></div>
     <form class="at-form" id="form">
       <h2 class="big">La Plaque à<br>votre façon</h2>
       <fieldset><legend>Steak smashé</legend><div class="opts"><label><input type="radio" name="nb" value="1" checked><span>Simple</span></label><label><input type="radio" name="nb" value="2"><span>Double</span></label><label><input type="radio" name="nb" value="3"><span>Triple</span></label></div></fieldset>
       <fieldset><legend>Fromage</legend><div class="opts"><label><input type="radio" name="fromage" value="C" checked><span>Cheddar</span></label><label><input type="radio" name="fromage" value="B"><span>Bleu</span></label><label><input type="radio" name="fromage" value="S"><span>Sans</span></label></div></fieldset>
-      <fieldset><legend>Garnitures</legend><div class="opts"><label><input type="checkbox" name="g" value="1" checked><span>Salade</span></label><label><input type="checkbox" name="g" value="2" checked><span>Tomate</span></label><label><input type="checkbox" name="g" value="4" checked><span>Oignon rouge</span></label><label><input type="checkbox" name="g" value="8" checked><span>Cornichons</span></label><label><input type="checkbox" name="g" value="16"><span>Bacon</span></label></div></fieldset>
+      <fieldset><legend>Garnitures</legend><div class="opts"><label><input type="checkbox" name="g" value="1" checked><span>Salade</span></label><label><input type="checkbox" name="g" value="2" checked><span>Tomate</span></label><label><input type="checkbox" name="g" value="4" checked><span>Oignon rouge</span></label><label><input type="checkbox" name="g" value="8"><span>Cornichons</span></label><label><input type="checkbox" name="g" value="16"><span>Bacon</span></label></div></fieldset>
       <fieldset><legend>Sauce</legend><div class="opts"><label><input type="radio" name="sauce" value="M" checked><span>Maison</span></label><label><input type="radio" name="sauce" value="B"><span>Barbecue</span></label><label><input type="radio" name="sauce" value="P"><span>Piquante</span></label></div></fieldset>
       <div class="recap">
-        <div><p>Son immatriculation</p><output class="plate num" id="immat"><i>F</i><b>LP-115-CM</b><i></i></output></div>
+        <div><p>Son immatriculation</p><output class="plate num" id="immat"><i>F</i><b>LP-107-CM</b><i></i></output></div>
         <output class="total" id="total"></output>
       </div>
       <a class="btn wide" id="sms" href="sms:%%TEL_LIEN%%">Commander par SMS</a>

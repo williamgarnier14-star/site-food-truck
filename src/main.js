@@ -1,10 +1,10 @@
 import { site, atelier, tournee, JOURS, euros, telLien } from './config.js';
-import { creerPile, L as LARG } from './pile.js';
+import { creerPile, NIVEAUX, L as LARG } from './pile.js';
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const html = document.documentElement, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const FIN = 6.2; // longueur de l'histoire, en « temps » de scène
+const FIN = 5.9; // longueur de l'histoire, en « temps » de scène
 
 /* ── Menu mobile ─ */
 const menu = $('#menu'), menuBtn = $('#menuBtn'), nav = $('#nav');
@@ -17,8 +17,8 @@ addEventListener('pointerdown', (e) => { if (!nav.contains(e.target)) openMenu(f
 /* ── Lettres et étiquettes ─ */
 const letters = $$('.s2').map((s) => { const out = []; $$('[data-type]', s).forEach((w) => { const t = w.textContent; w.textContent = ''; for (const c of t) { const i = document.createElement('i'); i.textContent = c; w.append(i); out.push(i); } }); return out; });
 const TAGS = [ // couche, nom, détail, côté droit ?
-  ['bunT', 'Pain brioché', 'toasté au beurre', 1], ['salade1', 'Salade', 'bien croquante', 0], ['onion', 'Oignon rouge', 'en rondelles épaisses', 1], ['tomato', 'Tomate', 'tranchée au camion', 0],
-  ['cheese0', 'Cheddar', 'fondu sur la plaque', 1], ['patty0', 'Steak smashé', 'bords croustillants', 0], ['pickles', 'Cornichons', 'pour le peps', 1], ['sauce', 'Sauce maison', 'relevée, pas trop', 0],
+  ['bunT', 'Pain brioché', 'toasté au beurre', 1], ['salade1', 'Salade', 'bien croquante', 0], ['onion', 'Oignon rouge', 'en rondelles épaisses', 1],
+  ['tomato', 'Tomate', 'tranchée au camion', 0], ['cheese', 'Cheddar', 'fondu sur le steak', 1], ['patty0', 'Steak', 'saisi sur la plaque', 0],
 ];
 const NS = 'http://www.w3.org/2000/svg';
 const tags = TAGS.map(([k, n, d, right]) => {
@@ -28,53 +28,59 @@ const tags = TAGS.map(([k, n, d, right]) => {
 });
 
 /* ── Burgers en photos ─ */
-const form = $('#form'), vue = $('.at-vue'), pile1 = $('#pile1'), pile3 = $('#pile3'), pileA = $('#pileAtelier'), duo = $('.duo'), demis = $$('.demi'), cornet = $('.cornet');
-const p1 = creerPile(pile1, reduce), p3 = creerPile(pile3, reduce), pa = creerPile(pileA, reduce); let ecart3 = 200, pret1 = false;
-const TOUT = { nb: 1, fromage: 'C', sauce: 'M', salade: 1, tomate: 1, oignon: 1, cornichons: 1 }; p1.recette(TOUT, 'LP-115-CM', true); p3.recette(TOUT, 'LP-115-CM', true); if (!reduce) p1.tomber(0);
+const form = $('#form'), vue = $('.at-vue'), pile1 = $('#pile1'), pileA = $('#pileAtelier'), cam = $('#cam'), hero = $('.hero-txt'), moities = $$('.moitie img'), frites = $('.frites'), dedans = $('#dedans');
+const p1 = creerPile(pile1, reduce, true), pa = creerPile(pileA, reduce); let pret1 = false;
+p1.recette({ nb: 1, fromage: 'C', sauce: 'M', salade: 1, tomate: 1, oignon: 1 }, '', true); if (!reduce) p1.tomber(0);
+// Décor : 3520 × 2300, burger centré en x = 2496, posé à 128 du bas ; une unité de burger = U unités de décor
+const DW = 3520, DH = 2300, BX = 2496, BG = 1884, PIED = 128, U = 1224 / 1960; let vueA, vueB, cMax = 1, ouvre = 90, C = { c: 1, x: 0 };
 
 /* ── Histoire : le scroll pilote une tête de lecture amortie ─ */
 const story = $('#story'), stage = $('#stage'), dashes = $('#dashes');
-const layers = [1, 2, 3, 4].map((i) => [$('#b' + i), $('#c' + i)]);
+const layers = [1, 2, 4].map((i) => [$('#b' + i), $('#c' + i)]);
 let W, SH, range, storyEnd, cur = 0, vel = 0, narrow = false, last = -1, navState = '', chute = reduce ? 9 : 0;
 const ease = (t, a, b) => { const k = clamp((t - a) / (b - a)); return k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2; };
 
 function layout() {
   W = innerWidth; SH = stage.clientHeight; range = story.offsetHeight - SH; storyEnd = story.offsetTop + story.offsetHeight; narrow = matchMedia('(max-width:900px),(max-aspect-ratio:6/5)').matches;
   tags.forEach((t) => { t.w = t.li.offsetWidth; t.h = t.li.offsetHeight; }); last = -1;
-  for (const x of [p1, p3, pa]) x.sale(); cadrer();
+  // deux cadrages : accueil (burger à droite du texte) et burger ouvert (au centre)
+  const h = p1.hauteur * U;
+  vueA = narrow ? { c: Math.min((W * 0.98) / 1180, (SH * 0.5) / h), x: W * 0.5 } : { c: Math.min((W * 0.49) / 1180, (SH * 0.8) / h), x: W * 0.7 };
+  const cB = narrow ? Math.min((W * 0.7) / 1180, (SH * 0.42) / h) : Math.min((W * 0.44) / 1180, (SH - 104) / (h + NIVEAUX * 85 * U + PIED));
+  vueB = { c: cB, x: W * 0.5 }; ouvre = clamp(((SH - 110) / cB - PIED - h) / U / NIVEAUX, 70, narrow ? 175 : 95); cMax = Math.max(vueA.c, vueB.c); cam.style.setProperty('--c', cMax + 'px');
+  p1.sale(); pa.sale(); cadrer();
 }
 function paintStory(t) {
-  // chaque section monte et pousse la précédente
-  const e = [ease(t, 0.4, 1.15), ease(t, 2.55, 3.15), ease(t, 4.8, 5.45)].map((k) => (1 - k) * 100);
-  const ty = [e[0] - 100, e[0] + e[1] - 100, e[1] + e[2] - 100, e[2]];
+  // le cadre glisse vers le burger, qui s'ouvre puis se referme
+  const g = ease(t, 0.25, 1.25), c = vueA.c + (vueB.c - vueA.c) * g, x = vueA.x + (vueB.x - vueA.x) * g; C = { c, x };
+  cam.style.transform = `translate3d(${x - BX * c}px,${SH - DH * c}px,0) scale(${c / cMax})`;
+  p1.eclater(ease(t, 0.5, 1.4) * (1 - ease(t, 2.35, 2.95)), ouvre);
+  const s = 1 - clamp((t - 0.2) / 0.35); hero.style.opacity = s; hero.style.transform = `translate3d(0,${(s - 1) * 40}px,0)`; hero.style.visibility = s ? '' : 'hidden';
+  // puis chaque section monte et pousse la précédente
+  const e = [ease(t, 2.95, 3.55), ease(t, 4.7, 5.3)].map((k) => (1 - k) * 100), ty = [e[0] - 100, e[0] + e[1] - 100, e[1]];
   layers.forEach((l, i) => l.forEach((el) => { el.style.transform = `translate3d(0,${ty[i]}%,0)`; el.style.visibility = Math.abs(ty[i]) >= 100 ? 'hidden' : ''; }));
-  letters.forEach((s) => s.forEach((el, i) => { const p = reduce ? 1 : clamp((t - 1.0 - i * 0.04) / 0.14); el.style.opacity = p; el.style.transform = p < 1 ? `translateY(${(1 - p) * 0.35}em)` : ''; }));
-  const f = clamp((t - 1.3) / 0.2); $$('.fade').forEach((el) => (el.style.opacity = f));
-  // les deux moitiés de burger se rejoignent sur la ligne de partage
-  const j = 1 - ease(t, 0.75, 1.45); demis[0].style.transform = `translate3d(${-j * 90}%,0,0)`; demis[1].style.transform = `translate3d(${j * 90}%,0,0)`;
-  duo.style.scale = 1 + clamp((t - 1.4) / 1.4) * 0.07;
-  p1.eclater(clamp((t - 0.15) / 0.9), 70); // le burger s'ouvre un peu en quittant l'écran
-  p3.eclater(ease(t, 3.05, 3.75) * (1 - ease(t, 4.3, 4.75)), ecart3);
-  const c = 1 - ease(t, 4.95, 5.6); cornet.style.transform = `translate3d(0,${c * 60}%,0) rotate(${c * 14 + 3}deg)`;
-  const i = t < 0.8 ? 0 : t < 2.85 ? 1 : t < 5.1 ? 2 : 3; [...dashes.children].forEach((d, n) => d.classList.toggle('on', n === i)); dashes.classList.toggle('dark', i === 1);
+  letters.forEach((s) => s.forEach((el, i) => { const p = reduce ? 1 : clamp((t - 3.35 - i * 0.03) / 0.14); el.style.opacity = p; el.style.transform = p < 1 ? `translateY(${(1 - p) * 0.35}em)` : ''; }));
+  const f = clamp((t - 3.6) / 0.2); $$('.fade').forEach((el) => (el.style.opacity = f));
+  if (!reduce) { const z = 1.12 - clamp((t - 2.95) / 2.2) * 0.12; moities.forEach((m) => (m.style.transform = `scale(${z})`)); frites.style.transform = `scale(${1.1 - clamp((t - 4.7) / 1.2) * 0.1})`; }
+  const i = t < 0.75 ? 0 : t < 3.25 ? 1 : t < 5 ? 2 : 3; [...dashes.children].forEach((d, n) => d.classList.toggle('on', n === i));
   html.dataset.sec = i; return e;
 }
 function paintTags(t) {
-  if (layers[2][1].style.visibility === 'hidden') return;
-  const p = clamp((t - 3.5) / 0.3) * (1 - clamp((t - 4.25) / 0.15)), pad = narrow ? 14 : W * 0.085, rang = { '-1': 0, 1: 0 }, l = pile3.offsetWidth, px = l / LARG, bas = SH - parseFloat(getComputedStyle(pile3).bottom), g0 = W / 2 - l / 2;
+  const p = clamp((t - 1.3) / 0.3) * (1 - clamp((t - 2.3) / 0.15)), pad = narrow ? 14 : W * 0.085, rang = { '-1': 0, 1: 0 }; dedans.style.opacity = p;
   tags.forEach((g) => {
-    const [ax, ay] = p3.ancre(g.k, g.side), X = g0 + ax * px, Y = bas - ay * px, n = rang[g.side]++;
-    const y0 = narrow ? 104 : SH * 0.17, y1 = SH - (narrow ? 84 : SH * 0.13), y = y0 + ((n + (g.side < 0 ? 0.5 : 0)) / 3.5) * (y1 - y0), x = g.side < 0 ? pad : W - pad - g.w, lx = g.side < 0 ? x + g.w + 10 : x - 10;
+    const [ax, ay] = p1.ancre(g.k, g.side), X = C.x + (BG - BX + ax * U) * C.c, Y = SH - (PIED + ay * U) * C.c, n = rang[g.side]++;
+    const y0 = narrow ? Math.max(150, SH - (PIED + (p1.hauteur + NIVEAUX * ouvre) * U) * C.c - 34) : SH * 0.17, y1 = SH - (narrow ? 90 : SH * 0.16), y = y0 + ((n + (g.side < 0 ? 0.5 : 0)) / 2.5) * (y1 - y0), x = g.side < 0 ? pad : W - pad - g.w, lx = g.side < 0 ? x + g.w + 10 : x - 10;
     g.li.style.opacity = p; g.li.style.transform = `translate(${x}px,${y - g.h / 2 + (1 - p) * 16}px)`;
     g.line.setAttribute('x1', lx); g.line.setAttribute('y1', y); g.line.setAttribute('x2', lx + (X - lx) * p); g.line.setAttribute('y2', y + (Y - y) * p); g.line.style.opacity = p ? 1 : 0;
     g.dot.setAttribute('cx', X); g.dot.setAttribute('cy', Y); g.dot.style.opacity = p === 1 ? 1 : 0;
   });
 }
 function paintNav(e) {
-  const solid = scrollY > storyEnd - 70, light = !solid && (e[1] < 6 || e[2] < 6), s = solid ? 'solid' : light ? 'light' : '';
+  const solid = scrollY > storyEnd - 70, light = !solid, s = solid ? 'solid' : light ? 'light' : '';
   if (s !== navState) { navState = s; nav.classList.toggle('solid', solid); nav.classList.toggle('light', light); }
 }
-let prev = performance.now(), E = [100, 100, 100];
+let souris = 0, sourisT = 0; if (!reduce && matchMedia('(hover:hover)').matches) addEventListener('pointermove', (e) => { sourisT = (e.clientX / W) * 2 - 1; }, { passive: true });
+let prev = performance.now(), E = [100, 100];
 function tick(now) {
   requestAnimationFrame(tick); const dt = Math.min((now - prev) / 1000, 0.05); prev = now;
   const target = clamp((scrollY - story.offsetTop) / range) * FIN, d = target - cur;
@@ -82,8 +88,9 @@ function tick(now) {
   else { const n = Math.ceil(dt / 0.008); for (let i = 0; i < n; i++) { const h = dt / n; vel += (81 * (target - cur) - 18 * vel) * h; cur += vel * h; } }
   const inStory = scrollY < storyEnd; if (inStory && cur !== last) E = paintStory(cur); paintNav(E);
   if (inStory) {
-    if (chute < 1.2 && pret1) { chute += dt * 0.95; p1.tomber(chute); }
-    if (cur < 1.3) p1.image(dt); if (cur > 2.4 && cur < 5.6 && (p3.image(dt) || cur !== last)) paintTags(cur);
+    if (chute < 1.2 && pret1) { chute += dt * 0.8; p1.tomber(chute); }
+    souris += (sourisT - souris) * Math.min(1, dt * 5); p1.regarder(souris);
+    if (cur < 3.6 && (p1.image(dt) || cur !== last)) paintTags(cur);
   } else { const r = vue.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) pa.image(dt); }
   last = cur;
 }
@@ -95,8 +102,7 @@ const couches = (c) => ({ nb: c.nb, fromage: c.fromage, sauce: c.sauce, salade: 
 // L'immatriculation se lit : nombre de steaks + garnitures (1 salade, 2 tomate, 4 oignon, 8 cornichons, 16 bacon) - fromage + sauce
 const immat = (c) => `LP-${c.nb}${String(c.g).padStart(2, '0')}-${c.fromage}${c.sauce}`;
 function cadrer() { // la largeur s'adapte pour que même le triple tienne dans le cadre
-  const h = vue.clientHeight - (narrow ? 50 : 80); pileA.style.setProperty('--l', Math.min(vue.clientWidth * 0.94, (h / (pa.hauteur + 420)) * LARG, 640) + 'px');
-  const px = pile3.offsetWidth / LARG, libre = SH - (narrow ? 84 : 92) - parseFloat(getComputedStyle(pile3).bottom); ecart3 = clamp((libre / px - p3.hauteur) / 8, 60, 420);
+  const h = vue.clientHeight - (narrow ? 50 : 80); pileA.style.setProperty('--l', Math.min(vue.clientWidth * 0.94, (h / (pa.hauteur + 640)) * LARG, 640) + 'px');
 }
 function maj(e) {
   const c = lire(), txt = immat(c), gs = [1, 2, 4, 8, 16].filter((b) => c.g & b);
@@ -110,7 +116,7 @@ function maj(e) {
 form.oninput = maj; form.onsubmit = (e) => e.preventDefault();
 
 /* ── Gestes ─ */
-$('#smash').onclick = () => p1.smasher(); pile1.onclick = () => p1.smasher(); vue.onclick = () => pa.smasher();
+vue.onclick = () => pa.smasher();
 
 /* ── Prochain arrêt (heure de Paris) ─ */
 (function prochain() {
@@ -122,7 +128,7 @@ $('#smash').onclick = () => p1.smasher(); pile1.onclick = () => p1.smasher(); vu
   $(`[data-jour="${a.jour}"]`).classList.add('next');
 })();
 
-/* ── Démarrage : la page vit sans attendre la 3D ─ */
+/* ── Démarrage : la page vit sans attendre les photos ─ */
 $$('.rv').forEach((e, i) => e.style.setProperty('--i', i));
 const pret = () => { html.classList.add('ready'); layout(); }; document.fonts.ready.then(pret); setTimeout(pret, 1500);
 maj(); layout(); addEventListener('resize', layout); addEventListener('load', layout);

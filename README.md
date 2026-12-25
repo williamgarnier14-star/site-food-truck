@@ -27,7 +27,7 @@ npm run dev
 
 ## Photos
 
-Photos Unsplash, licence gratuite et commerciale, détourées et découpées en couches (`public/photos`, empilage dans `src/pile.js`). Pour un vrai client, les remplacer par ses propres photos : elles doivent montrer ce qui est vraiment servi.
+Photos Unsplash, licence gratuite et commerciale, dans `public/photos`. Les plats gardent leur décor d'origine. Le burger de l'accueil vient d'une seule photo (1594212699903) : `scene.webp` est son décor, `entier.webp` le burger intact, les autres fichiers ses couches, empilées par `src/pile.js`. Pour un vrai client, remplacer par ses propres photos : elles doivent montrer ce qui est vraiment servi.
 
 Identifiants Unsplash : 1594212699903, 1598182198871, 1630384060421, 1602881917445, 1597958792579, 1546069901, 1527477396000, 1551504734, 1624353365286, 1587314168485, 1551024601, 1621263764928, 1579954115545, 1556679343.
 

@@ -7,7 +7,7 @@ const h = (s) => s.replace(':', 'h');
 
 const taille = (f) => { const b = readFileSync(`public/photos/${f}.webp`); return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; };
 const photo = (p, attr = ' loading="lazy"') => { const [w, h] = taille(p.photo); return `<img src="./photos/${p.photo}.webp" width="${w}" height="${h}" alt="${esc(p.nom)}"${attr}>`; };
-const plat = (p) => `<li class="plat">${photo(p)}<h4>${esc(p.nom)}</h4><span class="prix">${euros(p.prix)}</span><p>${esc(p.texte)}</p></li>`;
+const plat = (p) => `<li class="plat"><div class="cadre">${photo(p)}</div><h4>${esc(p.nom)}</h4><span class="prix">${euros(p.prix)}</span><p>${esc(p.texte)}</p></li>`;
 const rayon = (r) => `<section class="rayon ${r.fond}" id="${r.id}"><div class="wrap"><h3 class="mid">${esc(r.nom)}</h3><ul class="plats">${r.plats.map(plat).join('')}</ul></div></section>`;
 const signature = (p) => `<section class="signature" id="signature"><div class="wrap">${photo(p)}<div><h3 class="mid">${esc(p.nom)}</h3><p>${esc(p.texte)}</p><div class="row"><span class="prix">${euros(p.prix)}</span><a class="btn" href="#atelier">Le faire à ma façon</a></div></div></div></section>`;
 const jour = (j) => {

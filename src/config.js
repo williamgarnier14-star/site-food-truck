@@ -14,16 +14,16 @@ export const site = {
 
 export const carte = {
   // photo : nom d'un fichier de public/photos (sans .webp)
-  signature: { nom: 'La Plaque', prix: 10, photo: 'pile', texte: "Le seul burger de la carte, donc celui qu'on soigne : steak smashé, cheddar, oignon rouge, tomate, salade et mayonnaise maison dans un pain brioché toasté." },
-  // fond : papier, ketchup ou moutarde
+  signature: { nom: 'La Plaque', prix: 10, photo: 'table', texte: "Le seul burger de la carte, donc celui qu'on soigne\u00a0: steak smashé, cheddar, oignon rouge, tomate, salade et mayonnaise maison dans un pain brioché toasté." },
+  // fond : papier ou noir
   rayons: [
     { id: 'pokes', nom: 'Poké bowls', fond: 'papier', plats: [
       { nom: 'Poké saumon', prix: 12.5, photo: 'saumon', texte: 'Saumon cru, riz, concombre, edamame, wakamé, nori, sésame' },
       { nom: 'Poké thon', prix: 13, photo: 'thon', texte: 'Thon mariné, avocat, carotte, edamame, concombre, chou rouge' },
       { nom: 'Poké poulet', prix: 11.5, photo: 'poulet', texte: 'Poulet grillé aux épices, maïs, tomate, œuf, concombre, chou rouge' },
     ] },
-    { id: 'partager', nom: 'À partager', fond: 'ketchup', plats: [
-      { nom: 'Frites maison', prix: 4.5, photo: 'panier', texte: 'Grand panier, coupées au camion et cuites deux fois' },
+    { id: 'partager', nom: 'À partager', fond: 'noir', plats: [
+      { nom: 'Frites maison', prix: 4.5, photo: 'frites', texte: 'Coupées au camion, cuites deux fois, salées à la sortie du bain' },
       { nom: 'Poulet laqué', prix: 8, photo: 'wings', texte: 'Six morceaux, laque sucrée-piquante, sésame, sauce au yaourt' },
       { nom: 'Trio de tacos', prix: 10, photo: 'tacos', texte: 'Viande effilochée, oignon, coriandre, pico de gallo, citron vert' },
     ] },
@@ -32,7 +32,7 @@ export const carte = {
       { nom: 'Crêpes fraises', prix: 6, photo: 'crepes', texte: 'Trois crêpes roulées, chantilly, fraises et framboises' },
       { nom: 'Donuts', prix: 3.5, photo: 'donuts', texte: "Glaçage chocolat, filet vanille, vermicelles. Prix à l'unité" },
     ] },
-    { id: 'boissons', nom: 'Boissons', fond: 'moutarde', plats: [
+    { id: 'boissons', nom: 'Boissons', fond: 'noir', plats: [
       { nom: 'Citronnade', prix: 4, photo: 'citronnade', texte: 'Citron jaune, citron vert, menthe fraîche' },
       { nom: 'Milkshake fraise', prix: 5.5, photo: 'milkshake', texte: 'Fraises mixées et glace vanille' },
       { nom: 'Thé glacé', prix: 3.5, photo: 'the', texte: 'Thé noir infusé à froid, citron vert' },
@@ -41,7 +41,7 @@ export const carte = {
 };
 
 // Prix de l'atelier « La Plaque à votre façon » (le burger par défaut doit coûter le prix de la signature)
-export const atelier = { base: 5, steak: 2.5, fromage: 0.5, garniture: 0.5 };
+export const atelier = { base: 5.5, steak: 2.5, fromage: 0.5, garniture: 0.5 };
 
 // jour : 1 = lundi … 7 = dimanche. Un jour absent = camion au garage.
 export const tournee = [
