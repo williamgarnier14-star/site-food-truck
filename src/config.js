@@ -5,7 +5,7 @@
 // ─────────────────────────────────────────────────────────────
 export const site = {
   nom: 'La Plaque',
-  url: '', // ex. 'https://www.mon-food-truck.fr' (sert au partage sur les réseaux)
+  url: 'https://site-food-truck-exemple.vercel.app', // sert au partage sur les réseaux
   telephone: '06 39 98 00 00', // numéro fictif réservé par l'Arcep
   email: 'bonjour@laplaque.example',
   demo: true, // affiche « Site de démonstration » et demande à Google de ne pas l'indexer ; false pour un vrai client
