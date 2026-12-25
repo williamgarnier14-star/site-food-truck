@@ -13,12 +13,14 @@ export const site = {
 };
 
 export const carte = {
+  // photo : nom d'un fichier de public/photos (sans .webp)
   burgers: [
-    { nom: 'La Plaque', prix: 9.5, texte: 'Steak smashé, cheddar, oignon rouge, cornichons, sauce maison', compo: 'BF-112-CM' },
-    { nom: 'Double Voie', prix: 12, texte: 'Deux steaks smashés, double cheddar, cornichons, sauce maison', compo: 'BF-208-CM' },
-    { nom: 'Le Bleu de Chauffe', prix: 9.5, texte: 'Steak smashé, fromage bleu, oignon rouge, salade, sauce barbecue', compo: 'BF-105-BB' },
-    { nom: 'La Déviation', prix: 9.5, texte: 'Galette végétarienne, cheddar, salade, tomate, sauce maison', compo: 'VG-103-CM', vege: true },
-    { nom: 'Poids Lourd', prix: 16.5, texte: 'Trois steaks smashés, triple cheddar, toutes les garnitures, sauce piquante', compo: 'BF-315-CP' },
+    { nom: 'La Plaque', prix: 10, photo: 'pile', texte: 'Steak grillé, cheddar, oignon rouge, tomate, salade, mayonnaise maison' },
+    { nom: 'Double Voie', prix: 13.5, photo: 'double', texte: 'Deux steaks smashés, cheddar, cornichons, tomate, salade, sauce maison' },
+    { nom: 'La Coulée', prix: 12, photo: 'coulant', texte: 'Steak smashé, cheddar fondu, bacon grillé, oignons confits, cornichons' },
+    { nom: 'Le Sous-Bois', prix: 12.5, photo: 'champignons', texte: 'Steak épais, fromage fondu, champignons poêlés, chou rouge' },
+    { nom: 'Poids Lourd', prix: 16.5, photo: 'triple', texte: 'Trois steaks smashés, cheddar, bacon, cornichons, tomates confites' },
+    { nom: 'La Déviation', prix: 11, photo: 'vege', texte: 'Galette de quinoa, halloumi grillé, avocat, tomate, roquette', vege: true },
   ],
   frites: [
     { nom: 'Petit cornet', prix: 3 },
@@ -33,7 +35,7 @@ export const carte = {
   ],
 };
 
-// Prix de l'atelier « Composez le vôtre », calé pour retomber sur les prix de la carte
+// Prix de l'atelier « Composez le vôtre »
 export const atelier = { base: 5.5, steak: 2.5, fromage: 0.5, garniture: 0.5 };
 
 // jour : 1 = lundi … 7 = dimanche. Un jour absent = camion au garage.

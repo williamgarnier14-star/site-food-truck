@@ -1,10 +1,12 @@
 import { defineConfig } from 'vite';
+import { readFileSync } from 'node:fs';
 import { site, carte, tournee, JOURS, euros, telLien } from './src/config.js';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const h = (s) => s.replace(':', 'h');
 
-const burger = (b) => `<li class="plat"><h3>${esc(b.nom)}${b.vege ? ' <small>végé</small>' : ''}</h3><span class="prix">${euros(b.prix)}</span><p>${esc(b.texte)}</p><a class="lien" href="#atelier" data-compo="${b.compo}" aria-label="Voir ${esc(b.nom)} en 3D">Voir en 3D</a></li>`;
+const taille = (f) => { const b = readFileSync(`public/photos/${f}.webp`); return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)]; };
+const burger = (b) => { const [w, h] = taille(b.photo); return `<li class="plat"><img src="./photos/${b.photo}.webp" width="${w}" height="${h}" alt="${esc(b.nom)} : ${esc(b.texte.toLowerCase())}" loading="lazy"><h3>${esc(b.nom)}${b.vege ? ' <small>végé</small>' : ''}</h3><span class="prix">${euros(b.prix)}</span><p>${esc(b.texte)}</p></li>`; };
 const ligne = (b) => `<li><span>${esc(b.nom)}</span><span class="prix">${euros(b.prix)}</span></li>`;
 const jour = (j) => {
   const t = tournee.filter((x) => x.jour === j);
@@ -31,4 +33,4 @@ const contenu = {
   },
 };
 
-export default defineConfig({ base: './', plugins: [contenu], build: { chunkSizeWarningLimit: 800 } });
+export default defineConfig({ base: './', plugins: [contenu] });

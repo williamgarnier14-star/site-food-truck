@@ -30,13 +30,12 @@
 <main id="top">
 <section class="story" id="story" aria-label="Du steak au burger">
   <div class="stage" id="stage">
-    <div class="bgs" aria-hidden="true">
-      <div class="bg" id="b1"><span class="giant">SMASH</span></div>
-      <div class="bg" id="b2"><i class="panel"></i></div>
-      <div class="bg" id="b3"></div>
-      <div class="bg" id="b4"><span class="giant">FRITES</span></div>
+    <div class="bgs">
+      <div class="bg" id="b1"><span class="giant" aria-hidden="true">SMASH</span><div class="pile" id="pile1" role="img" aria-label="Burger : pain doré, salade, oignon rouge, tomate, cheddar fondu et steak grillé"></div></div>
+      <div class="bg" id="b2"><i class="panel"></i><div class="duo"><div class="demi g"><img src="./photos/double.webp" width="1200" height="980" alt="Burger à deux steaks smashés, sauce et cornichons"></div><div class="demi d"><img src="./photos/coulant.webp" width="1200" height="1038" alt="Burger au cheddar fondu et bacon grillé"></div></div></div>
+      <div class="bg" id="b3"><div class="pile" id="pile3" aria-hidden="true"></div></div>
+      <div class="bg" id="b4"><span class="giant" aria-hidden="true">FRITES</span><img class="cornet" src="./photos/cornet.webp" width="800" height="1560" alt="Grosses frites dorées dans un gobelet en métal"></div>
     </div>
-    <div class="gl" id="glStory" aria-hidden="true"></div>
     <div class="fg">
       <div class="layer" id="c1">
         <div class="hero-txt">
@@ -51,13 +50,11 @@
           <h2 class="sr">Smashé minute</h2>
           <div class="type" aria-hidden="true"><span data-type>Smashé</span><span data-type>minute</span></div>
           <p class="fade">Une boule de viande, une plaque brûlante, dix secondes de pression.</p>
-          <div class="toggle fade" role="group" aria-label="Steak"><button data-set="viande" data-v="BF" aria-pressed="true">Bœuf</button><button data-set="viande" data-v="VG" aria-pressed="false">Végé</button></div>
         </div>
         <div class="s2 s2r">
           <h2 class="sr">Fondu coulant</h2>
           <div class="type" aria-hidden="true"><span data-type>Fondu</span><span data-type>coulant</span></div>
           <p class="fade">Le fromage se pose à chaud et retombe sur les bords grillés.</p>
-          <div class="toggle fade" role="group" aria-label="Fromage"><button data-set="fromage" data-v="C" aria-pressed="true">Cheddar</button><button data-set="fromage" data-v="B" aria-pressed="false">Bleu</button></div>
         </div>
       </div>
       <div class="layer" id="c3">
@@ -80,29 +77,27 @@
 <section class="carte" id="carte">
   <div class="wrap">
     <h2 class="big">La carte</h2>
-    <div class="carte-grid">
-      <ul class="plats">%%BURGERS%%</ul>
-      <div class="cote">
-        <h3>Frites</h3><ul>%%FRITES%%</ul>
-        <h3>Et avec ça</h3><ul>%%DOUCEURS%%</ul>
-        <p class="note">Allergènes : gluten, lait, œuf, moutarde et sésame sont présents dans le camion. Demandez-nous le détail avant de commander.</p>
-      </div>
+    <ul class="plats">%%BURGERS%%</ul>
+    <div class="cote">
+      <img src="./photos/panier.webp" width="900" height="654" alt="Panier de frites" loading="lazy">
+      <div><h3>Frites</h3><ul>%%FRITES%%</ul></div>
+      <div><h3>Et avec ça</h3><ul>%%DOUCEURS%%</ul></div>
     </div>
+    <p class="note">Allergènes : gluten, lait, œuf, moutarde et sésame sont présents dans le camion. Demandez-nous le détail avant de commander.</p>
   </div>
 </section>
 
 <section class="atelier" id="atelier">
   <div class="wrap at-grid">
-    <div class="at-vue"><div class="gl" id="glAtelier" role="img" aria-label="Aperçu 3D de votre burger"></div><p class="drag" aria-hidden="true">Glissez pour tourner, touchez pour smasher</p></div>
+    <div class="at-vue"><div class="pile" id="pileAtelier" role="img" aria-label="Aperçu de votre burger"></div><p class="drag" aria-hidden="true">Touchez le burger pour le smasher</p></div>
     <form class="at-form" id="form">
       <h2 class="big">Composez<br>le vôtre</h2>
-      <fieldset><legend>Steak</legend><div class="opts"><label><input type="radio" name="viande" value="BF" checked><span>Bœuf</span></label><label><input type="radio" name="viande" value="VG"><span>Végé</span></label></div></fieldset>
-      <fieldset><legend>Combien</legend><div class="opts"><label><input type="radio" name="nb" value="1" checked><span>Simple</span></label><label><input type="radio" name="nb" value="2"><span>Double</span></label><label><input type="radio" name="nb" value="3"><span>Triple</span></label></div></fieldset>
+      <fieldset><legend>Steak smashé</legend><div class="opts"><label><input type="radio" name="nb" value="1" checked><span>Simple</span></label><label><input type="radio" name="nb" value="2"><span>Double</span></label><label><input type="radio" name="nb" value="3"><span>Triple</span></label></div></fieldset>
       <fieldset><legend>Fromage</legend><div class="opts"><label><input type="radio" name="fromage" value="C" checked><span>Cheddar</span></label><label><input type="radio" name="fromage" value="B"><span>Bleu</span></label><label><input type="radio" name="fromage" value="S"><span>Sans</span></label></div></fieldset>
-      <fieldset><legend>Garnitures</legend><div class="opts"><label><input type="checkbox" name="g" value="1" checked><span>Salade</span></label><label><input type="checkbox" name="g" value="2" checked><span>Tomate</span></label><label><input type="checkbox" name="g" value="4" checked><span>Oignon rouge</span></label><label><input type="checkbox" name="g" value="8" checked><span>Cornichons</span></label></div></fieldset>
-      <fieldset><legend>Sauce</legend><div class="opts"><label><input type="radio" name="sauce" value="M" checked><span>Maison</span></label><label><input type="radio" name="sauce" value="B"><span>Barbecue</span></label><label><input type="radio" name="sauce" value="P"><span>Piquante</span></label><label><input type="radio" name="sauce" value="S"><span>Sans</span></label></div></fieldset>
+      <fieldset><legend>Garnitures</legend><div class="opts"><label><input type="checkbox" name="g" value="1" checked><span>Salade</span></label><label><input type="checkbox" name="g" value="2" checked><span>Tomate</span></label><label><input type="checkbox" name="g" value="4" checked><span>Oignon rouge</span></label><label><input type="checkbox" name="g" value="8" checked><span>Cornichons</span></label><label><input type="checkbox" name="g" value="16"><span>Bacon</span></label></div></fieldset>
+      <fieldset><legend>Sauce</legend><div class="opts"><label><input type="radio" name="sauce" value="M" checked><span>Maison</span></label><label><input type="radio" name="sauce" value="B"><span>Barbecue</span></label><label><input type="radio" name="sauce" value="P"><span>Piquante</span></label></div></fieldset>
       <div class="recap">
-        <div><p>Son immatriculation</p><output class="plate num" id="immat"><i>F</i><b>BF-115-CM</b><i></i></output></div>
+        <div><p>Son immatriculation</p><output class="plate num" id="immat"><i>F</i><b>LP-115-CM</b><i></i></output></div>
         <output class="total" id="total"></output>
       </div>
       <a class="btn wide" id="sms" href="sms:%%TEL_LIEN%%">Commander par SMS</a>

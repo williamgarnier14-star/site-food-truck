@@ -1,6 +1,6 @@
 # La Plaque, site de food truck
 
-Site vitrine d'une page : histoire au scroll avec burger 3D, carte, atelier « Composez le vôtre », tournée, contact.
+Site vitrine d'une page : histoire au scroll avec burger en vraies photos, carte, atelier « Composez le vôtre », tournée, contact.
 
 ## Personnaliser
 
@@ -17,7 +17,7 @@ npm run dev
 
 ## Lire une immatriculation
 
-`BF-215-CM` : **BF** bœuf (VG végé), **2** steaks, **15** garnitures (1 salade + 2 tomate + 4 oignon rouge + 8 cornichons), **C** cheddar (B bleu, S sans), **M** sauce maison (B barbecue, P piquante, S sans).
+`LP-215-CM` : **LP** La Plaque, **2** steaks, **15** garnitures (1 salade + 2 tomate + 4 oignon rouge + 8 cornichons + 16 bacon), **C** cheddar (B bleu, S sans), **M** sauce maison (B barbecue, P piquante).
 
 ## Avant la mise en ligne
 
@@ -25,4 +25,10 @@ npm run dev
 - Vérifier la liste des allergènes et les promesses des textes (« maison », « coupées au camion »).
 - Passer `demo` à `false` et ajouter les mentions légales.
 
-Les modèles 3D sont créés en code (`src/food.js`). Polices : Barlow et Barlow Condensed, licence OFL.
+## Photos
+
+Photos Unsplash, licence gratuite et commerciale, détourées et découpées en couches (`public/photos`, empilage dans `src/pile.js`). Pour un vrai client, les remplacer par ses propres photos : elles doivent montrer ce qui est vraiment servi.
+
+Identifiants Unsplash : 1594212699903, 1598182198871, 1568901346375, 1549611016, 1553979459, 1520072959219, 1630384060421.
+
+ Polices : Barlow et Barlow Condensed, licence OFL.
