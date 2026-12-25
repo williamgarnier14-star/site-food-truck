@@ -149,7 +149,7 @@ legend{font-weight:600;margin-bottom:8px;padding:0}
 .coord{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:28px}
 .coord a{font:800 clamp(32px,3.8vw,52px)/1.1 var(--cond);text-decoration-thickness:3px;text-underline-offset:6px;overflow-wrap:anywhere}
 .coord a:hover{color:var(--ketchup)}
-footer{display:flex;justify-content:space-between;margin-top:100px;padding-top:20px;border-top:2px solid var(--encre);font-weight:600}
+footer{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:100px;padding-top:20px;border-top:2px solid var(--encre);font-weight:600}
 
 @media (max-width:900px){
   .burger-btn{display:flex}

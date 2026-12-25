@@ -22,6 +22,8 @@ const contenu = {
       BURGERS: carte.burgers.map(burger).join(''), FRITES: carte.frites.map(ligne).join(''), DOUCEURS: carte.douceurs.map(ligne).join(''),
       TOURNEE: [1, 2, 3, 4, 5, 6, 7].map(jour).join(''),
       INSTA: site.instagram ? `<a href="${esc(site.instagram)}" rel="noopener">Instagram</a>` : '',
+      DEMO: site.demo ? '<span>Site de démonstration, enseigne et coordonnées fictives</span>' : '',
+      ROBOTS: site.demo ? '<meta name="robots" content="noindex">' : '',
       OG: site.url ? `<link rel="canonical" href="${esc(site.url)}/"><meta property="og:url" content="${esc(site.url)}/"><meta property="og:image" content="${esc(site.url)}/partage.jpg">` : '',
       LD: JSON.stringify({ '@context': 'https://schema.org', '@type': 'FoodEstablishment', name: site.nom, telephone: telLien, servesCuisine: 'Burgers', ...(site.url && { url: site.url }) }).replace(/</g, '\\u003c'),
     };

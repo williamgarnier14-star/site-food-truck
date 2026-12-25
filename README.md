@@ -23,6 +23,6 @@ npm run dev
 
 - Remplacer les exemples de `src/config.js`, renseigner `url`.
 - Vérifier la liste des allergènes et les promesses des textes (« maison », « coupées au camion »).
-- Ajouter les mentions légales.
+- Passer `demo` à `false` et ajouter les mentions légales.
 
 Les modèles 3D sont créés en code (`src/food.js`). Polices : Barlow et Barlow Condensed, licence OFL.
